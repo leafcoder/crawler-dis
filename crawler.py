@@ -315,7 +315,7 @@ class OMIMCrawler:
             return False
 
         # 随机延迟 1-3 秒
-        time.sleep(random.uniform(1, 3))
+        time.sleep(random.uniform(1, 2))
 
         # 获取疾病详情
         info_data = self.get_disease_info(disease_id)
