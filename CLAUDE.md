@@ -26,7 +26,7 @@
 ### 必需的 Python 包
 
 ```bash
-pip install requests openpyxl pandas
+pip install requests openpyxl pandas python-dotenv pytest
 ```
 
 ### 项目依赖说明
@@ -34,8 +34,85 @@ pip install requests openpyxl pandas
 - `requests`: HTTP 请求库，用于调用 API 接口
 - `openpyxl`: Excel 文件读写库，用于生成最终的汇总文件
 - `pandas`: 数据处理库，用于数据转换和 Excel 导出
+- `python-dotenv`: 环境变量加载库，用于从 .env 文件加载配置
+- `pytest`: 测试框架，用于运行单元测试
 - `base64`: 标准库，用于 Base64 编解码
 - `json`: 标准库，用于 JSON 数据处理
+
+### 虚拟环境设置
+
+#### 1. 安装 python3-venv（如果需要）
+
+**Debian/Ubuntu 系统:**
+```bash
+sudo apt install python3.12-venv
+```
+
+**其他系统:**
+如果您的系统缺少 python3-venv 包，请先安装它。
+
+#### 2. 创建虚拟环境
+
+```bash
+# 创建虚拟环境
+python3 -m venv venv
+```
+
+#### 3. 激活虚拟环境
+
+**Linux/macOS:**
+```bash
+source venv/bin/activate
+```
+
+**Windows:**
+```bash
+# PowerShell
+venv\Scripts\Activate.ps1
+
+# CMD
+venv\Scripts\activate.bat
+```
+
+#### 4. 安装依赖
+
+```bash
+# 激活虚拟环境后安装依赖
+pip install requests openpyxl pandas python-dotenv pytest
+```
+
+#### 5. 验证安装
+
+```bash
+# 检查 Python 版本
+python --version
+
+# 检查已安装的包
+pip list
+```
+
+#### 6. 退出虚拟环境
+
+```bash
+deactivate
+```
+
+#### 7. 使用脚本快速设置
+
+```bash
+# 运行设置脚本（自动创建虚拟环境并安装依赖）
+chmod +x setup_venv.sh
+./setup_venv.sh
+```
+
+#### 8. 使用系统 Python（如果无法创建虚拟环境）
+
+如果您的系统无法创建虚拟环境，可以直接使用系统 Python 并安装依赖：
+
+```bash
+# 安装依赖（使用 --break-system-packages 标志）
+pip install requests openpyxl pandas python-dotenv pytest --break-system-packages
+```
 
 ## 项目结构
 
