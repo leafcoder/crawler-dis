@@ -44,6 +44,7 @@ pip install requests openpyxl pandas python-dotenv pytest
 #### 1. 安装 python3-venv（如果需要）
 
 **Debian/Ubuntu 系统:**
+
 ```bash
 sudo apt install python3.12-venv
 ```
@@ -61,11 +62,13 @@ python3 -m venv venv
 #### 3. 激活虚拟环境
 
 **Linux/macOS:**
+
 ```bash
 source venv/bin/activate
 ```
 
 **Windows:**
+
 ```bash
 # PowerShell
 venv\Scripts\Activate.ps1
@@ -181,12 +184,12 @@ POST https://g-cat.bgidx.cn/phalapi/public/index.php?s=Jym.Jys.SearchOMIM
 
 **请求参数：**
 
-| 参数 | 类型   | 说明                          | 是否必需 | 编码要求       |
-| ---- | ------ | ----------------------------- | -------- | -------------- |
-| a    | string | 用户名                        | 是       | 需通过 cba 编码 |
-| b    | string | 密码                          | 是       | 需通过 cba 编码 |
-| c    | string | OMIM ID                       | 是       | 需通过 cba 编码 |
-| d    | string | 返回数量，默认为 "1"          | 是       | 需通过 cba 编码 |
+| 参数 | 类型     | 说明           | 是否必需 | 编码要求       |
+| -- | ------ | ------------ | ---- | ---------- |
+| a  | string | 用户名          | 是    | 需通过 cba 编码 |
+| b  | string | 密码           | 是    | 需通过 cba 编码 |
+| c  | string | OMIM ID      | 是    | 需通过 cba 编码 |
+| d  | string | 返回数量，默认为 "1" | 是    | 需通过 cba 编码 |
 
 **请求示例：**
 
@@ -265,11 +268,11 @@ POST https://g-cat.bgidx.cn/phalapi/public/index.php?s=Jym.Jys.GetDisInfo
 
 **请求参数：**
 
-| 参数 | 类型   | 说明              | 是否必需 | 编码要求       |
-| ---- | ------ | ----------------- | -------- | -------------- |
-| a    | string | 用户名            | 是       | 需通过 cba 编码 |
-| b    | string | 密码              | 是       | 需通过 cba 编码 |
-| c    | string | 疾病 ID           | 是       | 需通过 cba 编码 |
+| 参数 | 类型     | 说明    | 是否必需 | 编码要求       |
+| -- | ------ | ----- | ---- | ---------- |
+| a  | string | 用户名   | 是    | 需通过 cba 编码 |
+| b  | string | 密码    | 是    | 需通过 cba 编码 |
+| c  | string | 疾病 ID | 是    | 需通过 cba 编码 |
 
 **请求示例：**
 
@@ -392,10 +395,10 @@ decoded_data = cba_decode(result["data"])
 - **数据来源**: 所有疾病详情 JSON 文件
 - **表格格式**:
 
-| OMIM    | DiseaseNameCH | DiseaseNameEN    | AliasEN                                  | DiseaseType | Gene  | Prevalence        | ModeInheritance | AgeOnset | SystemSort    | GeneralizationCH                                                                                     | DataStatus |
-| ------- | ------------- | ---------------- | ---------------------------------------- | ----------- | ----- | ----------------- | --------------- | -------- | ------------- | ---------------------------------------------------------------------------------------------------- | ---------- |
-| 154700  | 马凡综合征    | Marfan Syndrome  | MFS; Marfan Syndrome, Type I; MFS1       | 单基因病    | FBN1  | 1/5,000-1/10,000  | AD              | 全年龄段 | 循环系统疾病  | 马凡综合征是一种结缔组织系统性疾病，其临床表现为心血管、肌肉骨骼、眼睛和肺各部位症状的可变组合... | 有数据     |
-| 142335  |               |                  |                                          |             |       |                   |                 |          |               |                                                                                                      | 无数据     |
+| OMIM   | DiseaseNameCH | DiseaseNameEN   | AliasEN                            | DiseaseType | Gene   | Prevalence       | ModeInheritance | AgeOnset | SystemSort | GeneralizationCH                                   | DataStatus |
+| ------ | ------------- | --------------- | ---------------------------------- | ----------- | ------ | ---------------- | --------------- | -------- | ---------- | -------------------------------------------------- | ---------- |
+| 154700 | 马凡综合征         | Marfan Syndrome | MFS; Marfan Syndrome, Type I; MFS1 | 单基因病        | FBN1   | 1/5,000-1/10,000 | AD              | 全年龄段     | 循环系统疾病     | 马凡综合征是一种结缔组织系统性疾病，其临床表现为心血管、肌肉骨骼、眼睛和肺各部位症状的可变组合... | 有数据        |
+| 142335 | <br />        | <br />          | <br />                             | <br />      | <br /> | <br />           | <br />          | <br />   | <br />     | <br />                                             | 无数据        |
 
 **字段映射说明：**
 
@@ -412,14 +415,16 @@ decoded_data = cba_decode(result["data"])
 
 `cba.py` 提供了两个核心函数用于数据的编码和解码。
 
-#### cba_encode(data) - 编码函数
+#### cba\_encode(data) - 编码函数
 
 **功能：** 将 JSON 对象编码为特殊处理的 Base64 字符串
 
 **参数：**
+
 - `data`: 需要编码的 JSON 对象（字典、列表等）
 
 **返回值：**
+
 - 编码后的字符串
 
 **使用示例：**
@@ -440,14 +445,16 @@ encoded_omim_id = cba_encode("154700")
 encoded_count = cba_encode("1")
 ```
 
-#### cba(in_str) - 解码函数
+#### cba(in\_str) - 解码函数
 
 **功能：** 解码经过特殊处理的 Base64 字符串
 
 **参数：**
+
 - `in_str`: 输入的编码字符串
 
 **返回值：**
+
 - 解析后的 JSON 对象
 
 **使用示例：**
@@ -543,8 +550,8 @@ headers = {
 
 **Excel 文件新增字段**:
 
-| 字段名 | 说明 | 示例值 |
-|--------|------|--------|
+| 字段名        | 说明     | 示例值           |
+| ---------- | ------ | ------------- |
 | DataStatus | 数据状态标识 | "有数据" 或 "无数据" |
 
 ## 错误处理
@@ -716,8 +723,8 @@ logger.error(f"请求失败: {omim_id}, 错误: {e}")
 - **output/**: 所有爬取的数据文件（JSON、Excel）
 - **.env**: 环境变量配置文件（包含敏感信息）
 - **crawler.log**: 爬虫运行日志文件
-- **__pycache__/**: Python 缓存目录
-- **.pytest_cache/**: pytest 缓存目录
+- __pycache__/: Python 缓存目录
+- **.pytest\_cache/**: pytest 缓存目录
 - **venv/**: 虚拟环境目录
 
 ### 2. 提交到 Git 的文件
@@ -726,8 +733,8 @@ logger.error(f"请求失败: {omim_id}, 错误: {e}")
 
 - **cba.py**: 编码解码工具模块
 - **crawler.py**: 主爬虫程序
-- **test_crawler.py**: 单元测试文件
-- **test_run.py**: 测试运行脚本
+- **test\_crawler.py**: 单元测试文件
+- **test\_run.py**: 测试运行脚本
 - **CLAUDE.md**: 项目文档
 - **.gitignore**: Git 忽略文件配置
 - **data/OMIM表型编号.xlsx**: OMIM ID 数据源（如果是公开数据）
@@ -795,18 +802,15 @@ A: 是的，Excel 文件的列顺序必须按照文档中表格的顺序排列�
    - 字典编码解码
    - 列表编码解码
    - 中文字符编码解码
-
 2. **爬虫功能测试** (`TestOMIMCrawler`)
    - 初始化测试
    - JSON 文件保存和加载测试
    - 疾病列表获取测试
    - 疾病详情获取测试
    - OMIM ID 处理流程测试
-
 3. **数据加载测试** (`TestLoadOMIMIds`)
    - OMIM ID 加载测试
    - 去重功能测试
-
 4. **集成测试** (`TestIntegration`)
    - 真实 API 调用测试（OMIM ID: 154700）
    - 真实 API 调用测试（OMIM ID: 100070）
@@ -827,6 +831,7 @@ python -m pytest test_crawler.py::TestIntegration -v -s
 ### 测试结果
 
 测试运行结果显示：
+
 - 所有 15 个测试全部通过
 - 编码解码功能正常
 - API 调用功能正常
@@ -846,6 +851,7 @@ python test_run.py
 ### 验证结果
 
 测试运行结果：
+
 - 总计处理 10 个 OMIM ID
 - 成功获取 5 个疾病数据
 - 失败 5 个（部分 OMIM ID 无对应疾病数据）
@@ -854,10 +860,12 @@ python test_run.py
 ### 数据验证
 
 生成的文件：
+
 - JSON 文件：`output/list/` 和 `output/info/` 目录
 - Excel 文件：`output/excel/all_disease_info.xlsx`
 
 数据验证：
+
 - JSON 文件格式正确，包含完整的疾病信息
 - Excel 文件包含所有必需字段
 - 数据字段顺序符合文档要求
@@ -894,3 +902,4 @@ python test_run.py
 - 实现断点续爬功能
 - 实现随机延迟避免请求过快
 - 实现错误处理和日志记录
+
